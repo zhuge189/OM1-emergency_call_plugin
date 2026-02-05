@@ -1,0 +1,16 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 安装依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 复制插件代码
+COPY . .
+
+# 暴露状态API端口（可选）
+EXPOSE 8000
+
+# 启动插件
+CMD ["python", "plugin.py"]

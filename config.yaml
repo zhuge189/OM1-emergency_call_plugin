@@ -1,0 +1,26 @@
+# 应急联系人列表（按优先级排序）
+emergency_contacts:
+  - name: ""
+    phone: ""
+    relationship: ""
+    notification_channels: ["sms", "app_push"]
+  - name: "社区医生"
+    phone: ""
+    relationship: "医生"
+    notification_channels: ["call"]
+
+# 触发阈值
+trigger_thresholds:
+  fall_detection_confidence: 0.85    # 跌倒置信度阈值
+  heart_rate_critical: 120           # 心率危急值(bpm)
+  no_response_timeout: 15            # 无应答超时(秒)
+
+# 隐私设置
+privacy:
+  video_retention_hours: 72          # 视频保留时长
+  encryption_enabled: true           # 端到端加密开关
+
+# 模拟模式（开发测试用）
+simulation_mode: true
+  mock_location: ""
+  mock_gps: [,]
