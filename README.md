@@ -27,10 +27,13 @@ emergency_call_plugin/
     └── test_emergency_flow.py     # 端到端测试脚本
     
 🚀 快速启动指南
+
 方式1：本地直接运行（推荐测试）
+
 bash:
 # 1. 克隆插件仓库
 git clone https://github.com/zhuge189/OM1-emergency_call_plugin
+
 cd emergency_call_plugin
 
 # 2. 安装依赖
@@ -44,20 +47,27 @@ python plugin.py
 # 5. 在终端输入 TRIGGER_FALL 模拟跌倒事件
 
 方式2：Docker 一键部署
+
 bash:
 # 构建镜像
 docker build -t om1-emergency-plugin .
 
 # 运行容器（挂载配置文件）
 docker run -it --rm \
+
   -v $(pwd)/config.yaml:/app/config.yaml \
+ 
   om1-emergency-plugin
 
-集成到 OM1 主系统
-# 在 OM1 主程序中加载插件
+方式3：集成到 OM1 主系统
+
+# 在OM1主程序中加载插件
+
 python:
 from emergency_call_plugin.plugin import create_module
 
 emergency_plugin = create_module("/path/to/config.yaml")
+
 om1_runtime.register_module("emergency_call", emergency_plugin)
+
 emergency_plugin.start()
