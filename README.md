@@ -30,7 +30,7 @@ emergency_call_plugin/
 方式1：本地直接运行（推荐测试）
 bash:
 # 1. 克隆插件仓库
-git clone https://github.com/yourname/emergency_call_plugin.git
+git clone https://github.com/zhuge189/OM1-emergency_call_plugin
 cd emergency_call_plugin
 
 # 2. 安装依赖
