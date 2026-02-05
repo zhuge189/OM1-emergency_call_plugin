@@ -61,9 +61,10 @@ docker run -it --rm \
 
 方式3：集成到 OM1 主系统
 
+python:
+
 # 在OM1主程序中加载插件
 
-python:
 from emergency_call_plugin.plugin import create_module
 
 emergency_plugin = create_module("/path/to/config.yaml")
